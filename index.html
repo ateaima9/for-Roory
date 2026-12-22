@@ -1,1 +1,862 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#19070e">
+<title>For Roory ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+:root {
+    --wine: #19070e;
+    --pink: #ff477e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: radial-gradient(ellipse at 50% 48%,
+    #451126 0%, #260b18 42%, #10050b 100%);
+    color: #fff8f5;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .055;
+    z-index: 10;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s, visibility 1s;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.intro {
+    width: min(760px, 100%);
+    text-align: center;
+    position: relative;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: #d98ba4;
+    opacity: 0;
+    animation: fade .9s 1s forwards;
+}
+
+.stage {
+    height: min(48vh, 390px);
+    min-height: 260px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    margin: 10px 0;
+}
+
+.thread {
+    width: min(650px, 100%);
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 7px #ff397c);
+}
+
+.thread path {
+    fill: none;
+    stroke: #ff4d85;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1800;
+    stroke-dashoffset: 1800;
+    animation: draw 7s .8s cubic-bezier(.5,0,.25,1) forwards;
+}
+
+.thread .spark {
+    fill: #ffd0dd;
+    stroke: none;
+    filter: drop-shadow(0 0 8px #ff4d85);
+    opacity: 0;
+    animation: blink 1.4s 7.5s infinite alternate;
+}
+
+.script-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(62px,13vw,112px);
+    fill: #ffd5df;
+    opacity: 0;
+    filter: drop-shadow(0 0 12px #ff4b83);
+    animation: nameIn 1.7s 5.4s forwards;
+}
+
+.line {
+    height: 1px;
+    width: 0;
+    margin: 0 auto;
+    background: linear-gradient(90deg,transparent,#b94a6b,transparent);
+    animation: lineIn 1.4s 8s forwards;
+}
+
+.caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px,3vw,21px);
+    line-height: 1.8;
+    color: #f5c5d1;
+    min-height: 64px;
+    margin: 17px auto 0;
+    max-width: 560px;
+    opacity: 0;
+    animation: fade 1.2s 8.3s forwards;
+}
+
+.continue {
+    margin-top: 24px;
+    border: 1px solid #a84a68;
+    background: #ffffff08;
+    color: #ffe4eb;
+    padding: 12px 23px;
+    border-radius: 30px;
+    letter-spacing: .12em;
+    font-size: 10px;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    animation: fade 1s 11s forwards;
+    transition: .3s;
+}
+
+.continue:hover {
+    background: #ff477e22;
+    box-shadow: 0 0 24px #ff477e33;
+    transform: translateY(-2px);
+}
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes nameIn { to { opacity: 1; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes lineIn { to { width: 75%; } }
+@keyframes blink { to { opacity: 1; } }
+
+.twinkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.twinkles i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffd8e2;
+    box-shadow: 0 0 10px 3px #ff6b9b88;
+    animation: twinkle 2.8s infinite ease-in-out alternate;
+}
+
+.twinkles i:nth-child(1) { top:14%; left:13%; }
+.twinkles i:nth-child(2) { top:24%; right:12%; animation-delay:.7s; }
+.twinkles i:nth-child(3) { bottom:19%; left:20%; animation-delay:1.4s; }
+.twinkles i:nth-child(4) { bottom:27%; right:18%; animation-delay:2s; }
+.twinkles i:nth-child(5) { top:48%; left:5%; animation-delay:1s; }
+
+@keyframes twinkle {
+    from { opacity:.15; transform:scale(.6); }
+    to { opacity:1; transform:scale(1.7); }
+}
+
+/* ENVELOPE */
+
+#handoff { text-align:center; }
+
+.handoff-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(24px,5vw,39px);
+    font-weight:400;
+    font-style:italic;
+    color:#ffe4eb;
+    margin-bottom:8px;
+}
+
+.handoff-sub {
+    font-size:12px;
+    letter-spacing:.08em;
+    color:#d89aac;
+}
+
+.envelope-wrap {
+    width:min(340px,82vw);
+    height:230px;
+    position:relative;
+    margin:45px auto 22px;
+    perspective:1000px;
+    cursor:pointer;
+    filter:drop-shadow(0 18px 35px #0008);
+}
+
+.envelope {
+    position:absolute;
+    inset:35px 0 0;
+    background:#fffaf4;
+    border-radius:5px;
+    overflow:visible;
+}
+
+.env-back {
+    position:absolute;
+    inset:0;
+    background:#eee3dc;
+    border-radius:5px;
+}
+
+.env-front {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg,#fffdf9,#eadbd3);
+    clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+    z-index:4;
+    border-radius:4px;
+}
+
+.env-left,.env-right {
+    position:absolute;
+    inset:0;
+    z-index:3;
+}
+
+.env-left {
+    background:#f5e9e1;
+    clip-path:polygon(0 0,50% 58%,0 100%);
+}
+
+.env-right {
+    background:#eee0d7;
+    clip-path:polygon(100% 0,50% 58%,100% 100%);
+}
+
+.flap {
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:62%;
+    background:linear-gradient(160deg,#fffefa,#e9d9d0);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    z-index:5;
+    transition:transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+.seal {
+    position:absolute;
+    z-index:7;
+    left:50%;
+    top:54%;
+    transform:translate(-50%,-50%);
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ff829d,#a9143e 75%);
+    box-shadow:0 4px 12px #6c102b55;
+    color:white;
+    font-size:23px;
+    transition:opacity .4s;
+}
+
+.letter-peek {
+    position:absolute;
+    z-index:2;
+    left:8%;
+    width:84%;
+    height:160px;
+    bottom:15px;
+    background:#fffdf9;
+    border:1px solid #eadbd2;
+    transition:transform 1s .35s;
+    display:grid;
+    place-items:center;
+    color:#c52b54;
+    font-size:34px;
+}
+
+.envelope-wrap.open .flap {
+    transform:rotateX(180deg);
+    z-index:1;
+}
+
+.envelope-wrap.open .seal { opacity:0; }
+
+.envelope-wrap.open .letter-peek {
+    transform:translateY(-115px);
+}
+
+.tap-hint {
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#d89aac;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse { 50% { opacity:.45; } }
+
+/* LETTER - SCROLL FIX */
+
+.letter-scene {
+    display:block;
+    overflow-y:auto;
+    overflow-x:hidden;
+    height:100%;
+    padding: max(35px, env(safe-area-inset-top)) 18px 45px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+}
+
+.paper {
+    position:relative;
+    width:min(560px,100%);
+    min-height:480px;
+    padding:clamp(30px,7vw,58px);
+    margin:0 auto;
+    background:linear-gradient(135deg,#fffefa,#f8eee5);
+    color:#4b2731;
+    border-radius:3px;
+    box-shadow:0 25px 80px #0008,0 0 0 1px #fff3;
+    transform:translateY(35px) scale(.96);
+    opacity:0;
+    transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s;
+}
+
+.letter-scene.active .paper {
+    transform:none;
+    opacity:1;
+}
+
+.paper:before {
+    content:'';
+    position:absolute;
+    inset:12px;
+    border:1px solid #e8d4ca;
+    pointer-events:none;
+}
+
+.paper-heart {
+    font-size:32px;
+    text-align:center;
+    color:#c52b54;
+    margin:0 0 17px;
+    filter:drop-shadow(0 3px 4px #c52b5422);
+}
+
+.paper-kicker {
+    text-align:center;
+    text-transform:uppercase;
+    letter-spacing:.3em;
+    font-size:9px;
+    color:#a8797f;
+    margin-bottom:23px;
+}
+
+.paper h2 {
+    text-align:center;
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(42px,9vw,59px);
+    font-weight:400;
+    color:#a91f49;
+    margin:0 0 24px;
+}
+
+.letter-copy {
+    font-family:'Playfair Display',serif;
+    font-size:17px;
+    line-height:1.95;
+    text-align:center;
+    color:#68414a;
+    white-space:pre-line;
+    overflow-wrap:break-word;
+}
+
+.sign {
+    font-family:'Great Vibes',cursive;
+    font-size:32px;
+    color:#a91f49;
+    text-align:right;
+    margin-top:30px;
+}
+
+.sender {
+    font-family:'Playfair Display',serif;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:#9a6874;
+    text-align:right;
+    margin-top:5px;
+    font-style:italic;
+}
+
+.tiny-footer {
+    text-align:center;
+    font-size:9px;
+    letter-spacing:.18em;
+    color:#b38c8e;
+    margin-top:35px;
+}
+
+.replay {
+    display:block;
+    margin:20px auto 0;
+    background:none;
+    border:0;
+    color:#e5aabc;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    cursor:pointer;
+    padding:12px;
+}
+
+/* BIRTHDAY CELEBRATION */
+
+#celebration {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:30;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .5s;
+}
+
+#celebration.active { opacity:1; }
+
+@media(max-width:600px) {
+    .letter-scene {
+        padding:25px 13px 35px;
+    }
+
+    .paper {
+        padding:38px 27px;
+        min-height:auto;
+    }
+
+    .letter-copy {
+        font-size:15px;
+        line-height:1.9;
+    }
+
+    .paper:before { inset:9px; }
+}
+
+@media(max-height:650px) {
+    .stage {
+        height:38vh;
+        min-height:190px;
+    }
+
+    .envelope-wrap {
+        margin:25px auto 15px;
+        height:190px;
+    }
+
+    .letter-scene {
+        padding-top:20px;
+        padding-bottom:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+<canvas id="celebration" aria-hidden="true"></canvas>
+
+<!-- OPENING -->
+
+<section class="scene active" id="opening">
+
+<div class="intro">
+
+<div class="twinkles">
+<i></i><i></i><i></i><i></i><i></i>
+</div>
+
+<div class="eyebrow">
+A LITTLE SOMETHING, MADE JUST FOR YOU
+</div>
+
+<div class="stage">
+
+<svg class="thread" viewBox="0 0 700 390">
+
+<path d="M65 300 C115 270 130 225 170 235 C205 244 206 300 255 300 C300 300 310 235 350 235 C390 235 400 300 445 300 C495 300 505 240 545 235 C585 230 600 270 635 300 C590 330 550 350 500 350 C440 350 390 315 350 285 C310 315 260 350 200 350 C150 350 105 330 65 300"/>
+
+<path d="M110 190 C170 145 220 145 270 175 C310 198 325 215 350 215 C375 215 390 198 430 175 C480 145 530 145 590 190"/>
+
+<path d="M155 255 C205 170 250 120 350 110 C450 120 495 170 545 255"/>
+
+<path d="M350 110 C330 78 295 64 270 78 C235 96 245 140 280 164 C305 182 330 198 350 215 C370 198 395 182 420 164 C455 140 465 96 430 78 C405 64 370 78 350 110"/>
+
+<path d="M210 310 C255 285 290 280 350 285 C410 280 445 285 490 310"/>
+
+<circle class="spark" cx="350" cy="110" r="3"/>
+
+</svg>
+
+<svg viewBox="0 0 500 130"
+style="position:absolute;width:90%;max-width:510px;overflow:visible;top:48%">
+
+<text class="script-name"
+x="250" y="95" text-anchor="middle">Roory</text>
+
+</svg>
+
+</div>
+
+<div class="line"></div>
+
+<p class="caption">
+Some people make the world feel softer, brighter… just by being in it.
+</p>
+
+<button class="continue" id="continue">
+there's one more thing for you ♡
+</button>
+
+</div>
+</section>
+
+<!-- ENVELOPE -->
+
+<section class="scene" id="handoff">
+
+<div>
+
+<div class="handoff-title">
+A little note, just for you…
+</div>
+
+<div class="handoff-sub">
+I put something into words. Will you open it?
+</div>
+
+<div class="envelope-wrap"
+id="envelope"
+role="button"
+tabindex="0"
+aria-label="Open the letter">
+
+<div class="envelope">
+
+<div class="env-back"></div>
+
+<div class="letter-peek">♡</div>
+
+<div class="env-left"></div>
+<div class="env-right"></div>
+<div class="flap"></div>
+<div class="env-front"></div>
+
+<div class="seal">♥</div>
+
+</div>
+</div>
+
+<div class="tap-hint">
+tap the heart to open your letter
+</div>
+
+</div>
+</section>
+
+<!-- LETTER -->
+
+<section class="scene letter-scene" id="letter">
+
+<article class="paper">
+
+<div class="paper-heart">♥</div>
+
+<div class="paper-kicker">
+A LETTER FOR SOMEONE SPECIAL
+</div>
+
+<h2>Dear Roory,</h2>
+
+<div class="letter-copy">I don't know how to put this into the perfect words,
+but I hope these little lines make you smile.
+
+You have a way of making ordinary moments feel special.
+And if this page could tell you just one thing,
+it would be this:
+
+You are more wonderful than you know,
+and you deserve all the beautiful things in the world. ♡
+
+Happy Birthday, my Roki!
+I love you more than words can ever explain ❤️🫂
+
+I hope your day is as beautiful as your heart,
+and that this new year brings you endless happiness,
+unforgettable moments, and every little thing you wish for.
+
+You deserve to feel loved, appreciated,
+and special today and every day. 💗</div>
+
+<div class="sign">With a little love…</div>
+
+<div class="sender">Ahmed Erfan</div>
+
+<div class="tiny-footer">
+SOME WORDS ARE MEANT TO BE KEPT CLOSE ♡
+</div>
+
+</article>
+
+<button class="replay" id="replay">
+watch it again ↗
+</button>
+
+</section>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+function show(id) {
+    document.querySelectorAll('.scene').forEach(scene => {
+        scene.classList.remove('active');
+    });
+
+    $(id).classList.add('active');
+
+    if (id === 'letter') {
+        $('letter').scrollTop = 0;
+    }
+}
+
+$('continue').addEventListener('click', () => {
+    show('handoff');
+});
+
+/* BIRTHDAY CONFETTI AND FIREWORKS */
+
+function startCelebration() {
+
+    const canvas = $('celebration');
+    const ctx = canvas.getContext('2d');
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    canvas.classList.add('active');
+
+    const colors = [
+        '#ff477e',
+        '#ffd166',
+        '#fff1f5',
+        '#ff8fab',
+        '#e8b4ff',
+        '#ffffff'
+    ];
+
+    const pieces = [];
+    const bursts = [];
+
+    // Falling confetti
+
+    for (let i = 0; i < 150; i++) {
+
+        pieces.push({
+            x: Math.random() * W,
+            y: -20 - Math.random() * H * .6,
+            vx: (Math.random() - .5) * 3,
+            vy: 2 + Math.random() * 4,
+            size: 4 + Math.random() * 6,
+            rot: Math.random() * 6,
+            spin: (Math.random() - .5) * .2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 180 + Math.random() * 100
+        });
+
+    }
+
+    // Firework sparkle bursts
+
+    for (let b = 0; b < 5; b++) {
+
+        const x = W * (.15 + Math.random() * .7);
+        const y = H * (.12 + Math.random() * .48);
+
+        for (let j = 0; j < 24; j++) {
+
+            const a = Math.PI * 2 * j / 24;
+            const speed = 1.2 + Math.random() * 2.2;
+
+            bursts.push({
+                x, y,
+                vx: Math.cos(a) * speed,
+                vy: Math.sin(a) * speed,
+                r: 2 + Math.random() * 2,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                life: 55
+            });
+
+        }
+    }
+
+    let frame = 0;
+    let raf;
+
+    function draw() {
+
+        ctx.clearRect(0, 0, W, H);
+
+        pieces.forEach(p => {
+
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.spin;
+            p.life--;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.min(1, p.life / 35);
+
+            ctx.fillRect(
+                -p.size / 2,
+                -p.size / 2,
+                p.size,
+                p.size * 1.6
+            );
+
+            ctx.restore();
+
+        });
+
+        bursts.forEach(p => {
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.vx *= .985;
+            p.vy *= .985;
+
+            p.life--;
+
+            ctx.globalAlpha = Math.max(0, p.life / 55);
+            ctx.fillStyle = p.color;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+
+        });
+
+        frame++;
+
+        if (frame < 220) {
+
+            raf = requestAnimationFrame(draw);
+
+        } else {
+
+            canvas.classList.remove('active');
+
+            cancelAnimationFrame(raf);
+
+            ctx.clearRect(0, 0, W, H);
+
+        }
+
+    }
+
+    draw();
+
+}
+
+/* OPEN THE LETTER */
+
+function openLetter() {
+
+    if ($('envelope').classList.contains('open')) {
+        return;
+    }
+
+    $('envelope').classList.add('open');
+
+    setTimeout(() => {
+
+        show('letter');
+        startCelebration();
+
+    }, 1250);
+
+}
+
+$('envelope').addEventListener('click', openLetter);
+
+$('envelope').addEventListener('keydown', e => {
+
+    if (e.key === 'Enter' || e.key === ' ') {
+
+        e.preventDefault();
+        openLetter();
+
+    }
+
+});
+
+/* REPLAY */
+
+$('replay').addEventListener('click', () => {
+
+    $('envelope').classList.remove('open');
+
+    show('opening');
+
+});
+
+</script>
+
+</body>
+</html>
+

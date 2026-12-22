@@ -14,8 +14,42 @@
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes nameIn{to{opacity:1}}@keyframes fade{to{opacity:1}}@keyframes lineIn{to{width:75%}}@keyframes blink{to{opacity:1}}
 .twinkles{position:absolute;inset:0;pointer-events:none}.twinkles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd8e2;box-shadow:0 0 10px 3px #ff6b9b88;animation:twinkle 2.8s infinite ease-in-out alternate}.twinkles i:nth-child(1){top:14%;left:13%}.twinkles i:nth-child(2){top:24%;right:12%;animation-delay:.7s}.twinkles i:nth-child(3){bottom:19%;left:20%;animation-delay:1.4s}.twinkles i:nth-child(4){bottom:27%;right:18%;animation-delay:2s}.twinkles i:nth-child(5){top:48%;left:5%;animation-delay:1s}@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.7)}}
 #handoff{text-align:center}.handoff-title{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,39px);font-weight:400;font-style:italic;color:#ffe4eb;margin-bottom:8px}.handoff-sub{font-size:12px;letter-spacing:.08em;color:#d89aac}.envelope-wrap{width:min(340px,82vw);height:230px;position:relative;margin:45px auto 22px;perspective:1000px;cursor:pointer;filter:drop-shadow(0 18px 35px #0008)}.envelope{position:absolute;inset:35px 0 0;background:#fffaf4;border-radius:5px;overflow:visible}.env-back{position:absolute;inset:0;background:#eee3dc;border-radius:5px}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#fffdf9,#eadbd3);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:4;border-radius:4px}.env-left,.env-right{position:absolute;inset:0;z-index:3}.env-left{background:#f5e9e1;clip-path:polygon(0 0,50% 58%,0 100%)}.env-right{background:#eee0d7;clip-path:polygon(100% 0,50% 58%,100% 100%)}.flap{position:absolute;left:0;top:0;width:100%;height:62%;background:linear-gradient(160deg,#fffefa,#e9d9d0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:5;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.seal{position:absolute;z-index:7;left:50%;top:54%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff829d,#a9143e 75%);box-shadow:0 4px 12px #6c102b55;color:#fff;font-size:23px;transition:opacity .4s}.letter-peek{position:absolute;z-index:2;left:8%;width:84%;height:160px;bottom:15px;background:#fffdf9;border:1px solid #eadbd2;transition:transform 1s .35s;display:grid;place-items:center;color:#c52b54;font-size:34px}.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}.envelope-wrap.open .seal{opacity:0}.envelope-wrap.open .letter-peek{transform:translateY(-115px)}.tap-hint{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#d89aac;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.45}}
-.letter-scene{overflow-y:auto;align-items:center;padding:35px 18px}.paper{position:relative;width:min(560px,100%);min-height:480px;padding:clamp(30px,7vw,58px);background:linear-gradient(135deg,#fffefa,#f8eee5);color:#4b2731;border-radius:3px;box-shadow:0 25px 80px #0008,0 0 0 1px #fff3;transform:translateY(35px) scale(.96);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}.letter-scene.active .paper{transform:none;opacity:1}.paper:before{content:'';position:absolute;inset:12px;border:1px solid #e8d4ca;pointer-events:none}.paper-heart{font-size:32px;text-align:center;color:#c52b54;margin:0 0 17px;filter:drop-shadow(0 3px 4px #c52b5422)}.paper-kicker{text-align:center;text-transform:uppercase;letter-spacing:.3em;font-size:9px;color:#a8797f;margin-bottom:23px}.paper h2{text-align:center;font-family:'Great Vibes',cursive;font-size:clamp(42px,9vw,59px);font-weight:400;color:#a91f49;margin:0 0 24px}.letter-copy{font-family:'Playfair Display',serif;font-size:17px;line-height:1.95;text-align:center;color:#68414a;white-space:pre-line}.sign{font-family:'Great Vibes',cursive;font-size:32px;color:#a91f49;text-align:right;margin-top:30px}.sender{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:.08em;color:#9a6874;text-align:right;margin-top:5px;font-style:italic}#celebration{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;opacity:0;transition:opacity .5s}#celebration.active{opacity:1}.tiny-footer{text-align:center;font-size:9px;letter-spacing:.18em;color:#b38c8e;margin-top:35px}.replay{display:block;margin:20px auto 0;background:none;border:0;color:#e5aabc;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-@media(max-height:650px){.stage{height:38vh;min-height:190px}.envelope-wrap{margin:25px auto 15px;height:190px}.paper{min-height:420px}.letter-scene{align-items:flex-start}}
+
+/* FIXED LETTER DISPLAY */
+.letter-scene{
+ display:block;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ padding:40px 18px 70px;
+ scroll-behavior:smooth;
+}
+.paper{
+ position:relative;
+ width:min(560px,100%);
+ margin:0 auto;
+ min-height:480px;
+ padding:clamp(30px,7vw,58px);
+ background:linear-gradient(135deg,#fffefa,#f8eee5);
+ color:#4b2731;
+ border-radius:3px;
+ box-shadow:0 25px 80px #0008,0 0 0 1px #fff3;
+ transform:translateY(35px) scale(.96);
+ opacity:0;
+ transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s;
+}
+.letter-scene.active .paper{transform:none;opacity:1}
+.paper:before{content:'';position:absolute;inset:12px;border:1px solid #e8d4ca;pointer-events:none}
+.paper-heart{font-size:32px;text-align:center;color:#c52b54;margin:0 0 17px;filter:drop-shadow(0 3px 4px #c52b5422)}
+.paper-kicker{text-align:center;text-transform:uppercase;letter-spacing:.3em;font-size:9px;color:#a8797f;margin-bottom:23px}
+.paper h2{text-align:center;font-family:'Great Vibes',cursive;font-size:clamp(42px,9vw,59px);font-weight:400;color:#a91f49;margin:0 0 24px}
+.letter-copy{font-family:'Playfair Display',serif;font-size:17px;line-height:1.95;text-align:center;color:#68414a;white-space:pre-line}
+.sign{font-family:'Great Vibes',cursive;font-size:32px;color:#a91f49;text-align:right;margin-top:30px}
+.sender{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:.08em;color:#9a6874;text-align:right;margin-top:5px;font-style:italic}
+#celebration{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;opacity:0;transition:opacity .5s}
+#celebration.active{opacity:1}
+.tiny-footer{text-align:center;font-size:9px;letter-spacing:.18em;color:#b38c8e;margin-top:35px}
+.replay{display:block;margin:20px auto 0;background:none;border:0;color:#e5aabc;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+@media(max-height:650px){.stage{height:38vh;min-height:190px}.envelope-wrap{margin:25px auto 15px;height:190px}.paper{min-height:420px}}
 
 /* MUSIC BUTTON */
 .music-button {
@@ -66,7 +100,6 @@
         font-size: 10px;
     }
 }
-
 </style>
 </head>
 <body>
@@ -83,6 +116,7 @@
 
 <div class="noise"></div>
 <canvas id="celebration" aria-hidden="true"></canvas>
+
 <section class="scene active" id="opening">
  <div class="intro">
   <div class="twinkles"><i></i><i></i><i></i><i></i><i></i></div>
@@ -105,21 +139,32 @@
   <button class="continue" id="continue">there's one more thing for you ♡</button>
  </div>
 </section>
+
 <section class="scene" id="handoff">
  <div>
   <div class="handoff-title">A little note, just for you…</div>
   <div class="handoff-sub">I put something into words. Will you open it?</div>
   <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
-   <div class="envelope"><div class="env-back"></div><div class="letter-peek">♡</div><div class="env-left"></div><div class="env-right"></div><div class="flap"></div><div class="env-front"></div><div class="seal">♥</div></div>
+   <div class="envelope">
+    <div class="env-back"></div>
+    <div class="letter-peek">♡</div>
+    <div class="env-left"></div>
+    <div class="env-right"></div>
+    <div class="flap"></div>
+    <div class="env-front"></div>
+    <div class="seal">♥</div>
+   </div>
   </div>
   <div class="tap-hint">tap the heart to open your letter</div>
  </div>
 </section>
+
 <section class="scene letter-scene" id="letter">
  <article class="paper">
   <div class="paper-heart">♥</div>
   <div class="paper-kicker">a letter for someone special</div>
   <h2>Dear Roory,</h2>
+
   <div class="letter-copy">I don't know how to put this into the perfect words,
 but I hope these little lines make you smile.
 
@@ -139,57 +184,112 @@ unforgettable moments, and every little thing you wish for.
 
 You deserve to feel loved, appreciated,
 and special today and every day. 💗</div>
+
   <div class="sign">With a little love…</div>
   <div class="sender">Ahmed Erfan</div>
   <div class="tiny-footer">SOME WORDS ARE MEANT TO BE KEPT CLOSE ♡</div>
  </article>
+
  <button class="replay" id="replay">watch it again ↗</button>
 </section>
+
 <script>
 const $=id=>document.getElementById(id);
-const show=(id)=>{document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')};
+
+const show=(id)=>{
+ document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+ const scene=$(id);
+ scene.classList.add('active');
+
+ // Always start the letter from its top.
+ if(id==='letter'){
+  scene.scrollTop=0;
+  requestAnimationFrame(()=>{scene.scrollTop=0});
+ }
+};
+
 $('continue').addEventListener('click',()=>show('handoff'));
+
 function startCelebration(){
  const canvas=$('celebration'), ctx=canvas.getContext('2d');
  canvas.width=window.innerWidth * devicePixelRatio;
  canvas.height=window.innerHeight * devicePixelRatio;
  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
  canvas.classList.add('active');
+
  const colors=['#ff477e','#ffd166','#fff1f5','#ff8fab','#e8b4ff','#ffffff'];
  const pieces=[];
  const bursts=[];
  const W=window.innerWidth,H=window.innerHeight;
+
  for(let i=0;i<150;i++){
-  pieces.push({x:Math.random()*W,y:-20-Math.random()*H*.6,
-   vx:(Math.random()-.5)*3,vy:2+Math.random()*4,
-   size:4+Math.random()*6,rot:Math.random()*6,
-   spin:(Math.random()-.5)*.2,color:colors[Math.floor(Math.random()*colors.length)],
-   life:180+Math.random()*100});
+  pieces.push({
+   x:Math.random()*W,
+   y:-20-Math.random()*H*.6,
+   vx:(Math.random()-.5)*3,
+   vy:2+Math.random()*4,
+   size:4+Math.random()*6,
+   rot:Math.random()*6,
+   spin:(Math.random()-.5)*.2,
+   color:colors[Math.floor(Math.random()*colors.length)],
+   life:180+Math.random()*100
+  });
  }
- // Decorative firework-like sparkle bursts (light only, no loud effects)
+
+ // Decorative firework-like sparkle bursts.
  for(let b=0;b<5;b++){
   const x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.48);
+
   for(let j=0;j<24;j++){
    const a=Math.PI*2*j/24, speed=1.2+Math.random()*2.2;
-   bursts.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
-    r:2+Math.random()*2,color:colors[Math.floor(Math.random()*colors.length)],life:55});
+
+   bursts.push({
+    x,y,
+    vx:Math.cos(a)*speed,
+    vy:Math.sin(a)*speed,
+    r:2+Math.random()*2,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    life:55
+   });
   }
  }
+
  let frame=0,raf;
+
  function draw(){
   ctx.clearRect(0,0,W,H);
+
   pieces.forEach(p=>{
-   p.x+=p.vx;p.y+=p.vy;p.rot+=p.spin;p.life--;
-   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
-   ctx.fillStyle=p.color;ctx.globalAlpha=Math.min(1,p.life/35);
-   ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.6);ctx.restore();
+   p.x+=p.vx;
+   p.y+=p.vy;
+   p.rot+=p.spin;
+   p.life--;
+
+   ctx.save();
+   ctx.translate(p.x,p.y);
+   ctx.rotate(p.rot);
+   ctx.fillStyle=p.color;
+   ctx.globalAlpha=Math.min(1,p.life/35);
+   ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.6);
+   ctx.restore();
   });
+
   bursts.forEach(p=>{
-   p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;p.life--;
-   ctx.globalAlpha=Math.max(0,p.life/55);ctx.fillStyle=p.color;
-   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   p.x+=p.vx;
+   p.y+=p.vy;
+   p.vx*=.985;
+   p.vy*=.985;
+   p.life--;
+
+   ctx.globalAlpha=Math.max(0,p.life/55);
+   ctx.fillStyle=p.color;
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fill();
   });
+
   frame++;
+
   if(frame<220){
    raf=requestAnimationFrame(draw);
   }else{
@@ -198,16 +298,34 @@ function startCelebration(){
    ctx.clearRect(0,0,W,H);
   }
  }
+
  draw();
 }
+
 function openLetter(){
  if($('envelope').classList.contains('open'))return;
+
  $('envelope').classList.add('open');
- setTimeout(()=>{show('letter');startCelebration()},1250);
+
+ setTimeout(()=>{
+  show('letter');
+  startCelebration();
+ },1250);
 }
+
 $('envelope').addEventListener('click',openLetter);
-$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
-$('replay').addEventListener('click',()=>{ $('envelope').classList.remove('open');show('opening') });
+
+$('envelope').addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){
+  e.preventDefault();
+  openLetter();
+ }
+});
+
+$('replay').addEventListener('click',()=>{
+ $('envelope').classList.remove('open');
+ show('opening');
+});
 
 // BACKGROUND MUSIC
 const music = $('backgroundMusic');
@@ -217,24 +335,23 @@ const musicLabel = $('musicLabel');
 music.volume = 0.55;
 
 musicButton.addEventListener('click', async () => {
-    if (music.paused) {
-        try {
-            await music.play();
-            musicButton.classList.add('playing');
-            musicLabel.textContent = 'Playing';
-            musicButton.setAttribute('aria-label', 'Pause music');
-        } catch (error) {
-            musicLabel.textContent = 'Add MP3';
-            console.error('Music could not start:', error);
-        }
-    } else {
-        music.pause();
-        musicButton.classList.remove('playing');
-        musicLabel.textContent = 'Press me';
-        musicButton.setAttribute('aria-label', 'Play music');
-    }
+ if (music.paused) {
+  try {
+   await music.play();
+   musicButton.classList.add('playing');
+   musicLabel.textContent = 'Playing';
+   musicButton.setAttribute('aria-label', 'Pause music');
+  } catch (error) {
+   musicLabel.textContent = 'Add MP3';
+   console.error('Music could not start:', error);
+  }
+ } else {
+  music.pause();
+  musicButton.classList.remove('playing');
+  musicLabel.textContent = 'Press me';
+  musicButton.setAttribute('aria-label', 'Play music');
+ }
 });
-
 </script>
 </body>
 </html>
